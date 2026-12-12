@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRUCE WAYNE — THE BATMAN 365 LOCKED IN ARC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070708;
+      --card: rgba(12, 12, 14, 0.86);
+      --border: #202024;
+      --border-active: #52525b;
+      --text: #f4f4f5;
+      --muted: #8e8e93;
+      --gold: #d4af37;
+      --danger: #ef4444;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Full-screen Monochrome Background Layer */
+    #bw-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-color: #050506;
+      background-image: 
+        radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 22%, transparent 55%),
+        linear-gradient(to bottom, rgba(7, 7, 8, 0.50) 0%, rgba(7, 7, 8, 0.85) 65%, #070708 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2318181b'/%3E%3Cstop offset='100%25' stop-color='%23050506'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23sky)'/%3E%3Cpolygon points='1120,160 720,900 1320,900' fill='%23ffffff' opacity='0.04'/%3E%3Cpath d='M0,900 L0,520 L65,520 L65,440 L120,440 L120,560 L180,560 L180,360 L245,360 L245,490 L310,490 L310,310 L350,280 L390,310 L390,530 L460,530 L460,410 L540,410 L540,580 L610,580 L610,340 L690,340 L690,510 L760,510 L760,260 L835,260 L835,470 L910,470 L910,380 L985,380 L985,540 L1060,540 L1060,320 L1140,320 L1140,490 L1220,490 L1220,390 L1300,390 L1300,550 L1370,550 L1370,430 L1440,430 L1440,900 Z' fill='%230b0b0d'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%) contrast(120%);
+    }
+
+    /* Live Raining Canvas Layer */
+    #rain-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Subtle Dark Vignette */
+    #vignette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
+    }
+
+    /* Splash / Lock Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 6, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.5s ease;
+    }
+    #splash-screen.hidden { opacity: 0; pointer-events: none; }
+    .bat-emblem { width: 68px; height: 34px; margin-bottom: 24px; fill: var(--text); opacity: 0.92; }
+    .splash-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.25em; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+    .splash-title { font-size: 26px; font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    .splash-sub { font-family: var(--font-mono); font-size: 12px; color: var(--gold); letter-spacing: 0.15em; margin-bottom: 32px; }
+    .pin-box { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 12px; }
+    .pin-input {
+      background: rgba(14, 14, 16, 0.95);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      text-align: center;
+      letter-spacing: 0.2em;
+      outline: none;
+    }
+    .pin-input:focus { border-color: var(--border-active); }
+
+    .app-container { max-width: 720px; margin: 0 auto; padding: 20px 18px; }
+
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sound-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      padding: 7px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+    }
+    .sound-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+    .sound-btn.playing .sound-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+    .hero-section { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; }
+    .hero-kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .day-counter { font-size: 54px; font-weight: 300; line-height: 1; letter-spacing: -0.02em; }
+    .day-counter span { font-family: var(--font-mono); font-size: 14px; color: var(--muted); margin-left: 4px; }
+    .phase-badge { text-align: right; }
+    .phase-title { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--text); text-transform: uppercase; margin-bottom: 4px; }
+    .phase-dates { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+    .quarter-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 20px; }
+    .q-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .q-bar-fill { height: 100%; background: var(--text); width: 0%; transition: width 0.3s ease; }
+
+    .strip-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+    .strip-scroll::-webkit-scrollbar { display: none; }
+    .pill-item {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      min-width: 58px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-item.active { border-color: var(--text); background: #18181c; }
+    .pill-item.locked-day { border-color: rgba(212, 175, 55, 0.45); }
+    .pill-top { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--text); }
+    .pill-sub { font-family: var(--font-mono); font-size: 9px; color: var(--muted); text-transform: uppercase; margin-top: 3px; }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .card-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; }
+    .card-status { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+    .card-status.done { color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 520px) {
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-sub { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+    input[type="text"], input[type="number"], input[type="time"], textarea, select {
+      width: 100%;
+      background: rgba(9, 9, 11, 0.9);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      padding: 11px 12px;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--border-active); }
+    textarea { font-family: var(--font-sans); font-size: 13px; line-height: 1.5; resize: vertical; min-height: 76px; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: rgba(9, 9, 11, 0.9);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .chip.selected { background: #1c1c21; border-color: var(--text); color: var(--text); }
+
+    .seg-row { margin-bottom: 16px; }
+    .seg-row:last-child { margin-bottom: 0; }
+    .seg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .seg-title { font-size: 14px; font-weight: 400; color: var(--text); }
+    .seg-val { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+    .seg-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg-btns.two { grid-template-columns: repeat(2, 1fr); }
+    .seg-btn {
+      background: rgba(9, 9, 11, 0.9);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .seg-btn.active { background: #1c1c21; border-color: var(--text); color: var(--text); }
+
+    .big-score { font-size: 24px; font-weight: 300; font-family: var(--font-mono); }
+    .big-score span { color: var(--muted); font-size: 15px; }
+
+    .btn {
+      width: 100%;
+      background: #16161a;
+      border: 1px solid var(--border-active);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #222228; }
+    .btn-primary { background: var(--text); color: #080809; border-color: var(--text); font-weight: 600; }
+    .btn-primary:hover { background: #d4d4d8; }
+    .btn-danger { border-color: rgba(239, 68, 68, 0.4); color: var(--danger); }
+
+    .quote-block { text-align: center; padding: 28px 16px 12px; }
+    .quote-diamond { color: var(--muted); font-size: 10px; margin-bottom: 10px; }
+    .quote-text { font-size: 15px; font-weight: 300; color: var(--text); line-height: 1.5; max-width: 520px; margin: 0 auto 8px; }
+    .quote-meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12px; }
+    .data-table th { text-align: left; font-size: 10px; color: var(--muted); font-weight: 400; padding: 8px 6px; border-bottom: 1px solid var(--border); text-transform: uppercase; }
+    .data-table td { padding: 10px 6px; border-bottom: 1px solid #16161a; color: var(--text); }
+    .book-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #16161a; gap: 10px; }
+    .book-row:last-child { border-bottom: none; }
+    .book-title { font-size: 13px; color: var(--text); }
+    .book-author { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .book-tag { font-family: var(--font-mono); font-size: 9px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; }
+    .book-start { flex-shrink: 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--muted); cursor: pointer; padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; }
+    .book-start:hover { color: var(--text); border-color: var(--text); }
+    .books-scroll-box { max-height: 360px; overflow-y: auto; padding-right: 4px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(8, 8, 9, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 100;
+    }
+    .nav-inner { width: 100%; max-width: 720px; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .nav-item {
+      padding: 16px 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-item.active { color: var(--text); }
+    .nav-item.active::before { content: ''; position: absolute; top: 0; left: 25%; right: 25%; height: 2px; background: var(--text); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+    .locked-overlay { pointer-events: none; opacity: 0.72; }
+
+    #toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #18181b;
+      border: 1px solid var(--border-active);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 10px 18px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 500;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Live Raining & Monochrome Gotham Layers -->
+  <div id="bw-bg-layer"></div>
+  <canvas id="rain-canvas"></canvas>
+  <div id="vignette-overlay"></div>
+
+  <audio id="bg-audio" loop preload="auto"></audio>
+
+  <!-- Splash / Lock Screen -->
+  <div id="splash-screen">
+    <svg class="bat-emblem" viewBox="0 0 120 50">
+      <path d="M60 12 C56 12 54 6 52 2 C50 8 47 13 40 13 C26 13 12 6 0 0 C6 14 14 23 26 26 C22 30 20 36 22 42 C28 35 36 33 44 36 C50 38 56 44 60 50 C64 44 70 38 76 36 C84 33 92 35 98 42 C100 36 98 30 94 26 C106 23 114 14 120 0 C108 6 94 13 80 13 C73 13 70 8 68 2 C66 6 64 12 60 12 Z"/>
+    </svg>
+    <div class="splash-kicker">WAYNE ENTERPRISES // PROTOCOL 365</div>
+    <h1 class="splash-title">BRUCE WAYNE</h1>
+    <div class="splash-sub">THE BATMAN 365 LOCKED IN ARC</div>
+
+    <div class="pin-box">
+      <input type="password" id="pin-input" class="pin-input" placeholder="ENTER PASSCODE" onkeydown="if(event.key==='Enter') unlockApp()" />
+      <button class="btn btn-primary" onclick="unlockApp()">ENTER THE CAVE</button>
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:6px;">
+        First time? Type any passcode to set your device lock.
+      </div>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <div class="top-bar">
+      <div class="brand-tag">
+        <span>✦</span> BRUCE WAYNE — 365 LOCKED IN ARC
+      </div>
+      <button class="sound-btn" id="sound-toggle" onclick="toggleAudio()">
+        <span class="sound-dot"></span>
+        <span id="sound-label">SOUND OFF</span>
+      </button>
+    </div>
+
+    <!-- ==================== VIEW 1: TODAY ==================== -->
+    <div id="view-today" class="view active">
+      <div class="hero-section">
+        <div>
+          <div class="hero-kicker" id="hero-date-line">TODAY · THU 3 DEC · OPEN</div>
+          <div class="day-counter"><span id="hero-day-num" style="font-size:54px;color:var(--text);font-family:var(--font-sans);margin:0;">1</span><span>/ 365</span></div>
+        </div>
+        <div class="phase-badge">
+          <div class="phase-title" id="hero-phase-name">✦ Q1: FOUNDATION & CUT</div>
+          <div class="phase-dates" id="hero-phase-range">3 Dec 2026 to 3 Mar 2027</div>
+        </div>
+      </div>
+
+      <div class="quarter-bars">
+        <div class="q-bar"><div class="q-bar-fill" id="qbar-1"></div></div>
+        <div class="q-bar"><div class="q-bar-fill" id="qbar-2"></div></div>
+        <div class="q-bar"><div class="q-bar-fill" id="qbar-3"></div></div>
+        <div class="q-bar"><div class="q-bar-fill" id="qbar-4"></div></div>
+      </div>
+
+      <div class="strip-scroll" id="week-strip"></div>
+      <div class="strip-scroll" id="day-strip"></div>
+
+      <div id="day-form-area">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">DISCIPLINE & GRIND HOURS</span>
+            <span class="card-status" id="status-grind">12–15H TARGET</span>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <span class="field-sub">WAKE TIME</span>
+              <input type="time" id="inp-wake" onchange="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">TOTAL WORK HOURS (TARGET: 12–15H)</span>
+              <input type="number" step="0.5" min="0" max="24" id="inp-workhours" placeholder="13.5" oninput="saveCurrentDay()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">BODY, SLEEP & MEDITATION</span>
+            <span class="card-status">RECOVERY</span>
+          </div>
+          <div class="grid-4">
+            <div class="field-group">
+              <span class="field-sub">WEIGHT (KG)</span>
+              <input type="number" step="0.1" id="inp-weight" placeholder="60.0" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">SLEEP (HRS)</span>
+              <input type="number" step="0.5" id="inp-sleep" placeholder="6.5" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">MEDITATION (MINS)</span>
+              <input type="number" id="inp-med-mins" placeholder="20" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">MEDITATION SESSIONS</span>
+              <input type="number" id="inp-med-sess" placeholder="1" oninput="saveCurrentDay()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">COMBAT CONDITIONING (GYM & CARDIO)</span>
+            <span class="card-status">TRAINING</span>
+          </div>
+          <div class="field-sub" style="margin-bottom:8px;">MUSCLE GROUPS TRAINED TODAY (MULTI-SELECT)</div>
+          <div class="chip-group" id="workout-chips" style="margin-bottom:16px;">
+            <div class="chip" data-val="Back" onclick="toggleChip('workout', this)">Back</div>
+            <div class="chip" data-val="Biceps" onclick="toggleChip('workout', this)">Biceps</div>
+            <div class="chip" data-val="Chest" onclick="toggleChip('workout', this)">Chest</div>
+            <div class="chip" data-val="Legs" onclick="toggleChip('workout', this)">Legs</div>
+            <div class="chip" data-val="Shoulders" onclick="toggleChip('workout', this)">Shoulders</div>
+            <div class="chip" data-val="Triceps" onclick="toggleChip('workout', this)">Triceps</div>
+            <div class="chip" data-val="Abs" onclick="toggleChip('workout', this)">Abs</div>
+            <div class="chip" data-val="Rest" onclick="toggleChip('workout', this)">Rest Day</div>
+          </div>
+
+          <div class="field-sub" style="margin-bottom:8px;">CARDIO PROTOCOL</div>
+          <div class="chip-group" id="cardio-chips" style="margin-bottom:16px;">
+            <div class="chip" data-val="Running" onclick="toggleChip('cardio', this)">Running</div>
+            <div class="chip" data-val="Treadmill" onclick="toggleChip('cardio', this)">Treadmill</div>
+            <div class="chip" data-val="None" onclick="toggleChip('cardio', this)">No Cardio</div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field-group">
+              <span class="field-sub">CARDIO MINS / KM</span>
+              <input type="text" id="inp-cardio-detail" placeholder="30 min / 5 km" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">MAIN LIFT</span>
+              <input type="text" id="inp-lift-name" placeholder="Deadlift / Bench" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">TOP SET (KG × REPS)</span>
+              <input type="text" id="inp-lift-set" placeholder="100 × 8" oninput="saveCurrentDay()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">TODAY'S NON-NEGOTIABLES SCORE</span>
+            <div class="big-score"><span id="score-num" style="font-size:24px;color:var(--text);">0</span><span> / 12</span></div>
+          </div>
+          <div id="score-pillars-container"></div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:14px;letter-spacing:0.12em;" id="score-verdict">
+            TARGET: AT OR ABOVE 10 / 12 TO PASS THE DAY
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">ENGINEERING & PRE-PLACEMENT GRIND</span>
+            <span class="card-status">HOURS LOG</span>
+          </div>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="field-group">
+              <span class="field-sub">DAILY DSA (HRS)</span>
+              <input type="number" step="0.5" id="inp-dsa-hrs" placeholder="3.0" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">WEB DEV (HRS)</span>
+              <input type="number" step="0.5" id="inp-web-hrs" placeholder="2.5" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">PYTHON (HRS)</span>
+              <input type="number" step="0.5" id="inp-py-hrs" placeholder="2.0" oninput="saveCurrentDay()" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field-group">
+              <span class="field-sub">DJANGO (HRS)</span>
+              <input type="number" step="0.5" id="inp-dj-hrs" placeholder="2.0" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">PRE-PLACEMENT PREP (HRS)</span>
+              <input type="number" step="0.5" id="inp-prep-hrs" placeholder="2.0" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">LOGIC BUILDING (HRS)</span>
+              <input type="number" step="0.5" id="inp-logic-hrs" placeholder="1.5" oninput="saveCurrentDay()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">CAREER OUTREACH, GITHUB & LINKEDIN</span>
+            <span class="card-status">EXECUTION</span>
+          </div>
+          <div class="grid-4" style="margin-bottom:12px;">
+            <div class="field-group">
+              <span class="field-sub">JOB APPS SENT</span>
+              <input type="number" id="inp-apps-count" placeholder="10" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">REFERRALS ASKED</span>
+              <input type="number" id="inp-ref-count" placeholder="5" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">PROJECTS BUILT</span>
+              <input type="number" id="inp-proj-count" placeholder="1" oninput="saveCurrentDay()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">GITHUB PUSHED?</span>
+              <select id="inp-github" onchange="saveCurrentDay()">
+                <option value="Yes">Yes - Pushed</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-sub">DAILY LINKEDIN UPDATE (WHAT YOU CREATED & IMPLEMENTED TODAY)</span>
+            <textarea id="inp-linkedin-note" placeholder="Built JWT authentication in Django REST API and pushed full module to GitHub..."></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">NIGHT REFLECTION & LETTER TO FUTURE SELF</span>
+            <span class="card-status">WRITING</span>
+          </div>
+          <div class="field-group" style="margin-bottom:12px;">
+            <span class="field-sub">DAILY JOURNAL (EXECUTION AUDIT)</span>
+            <textarea id="inp-journal-text" placeholder="What went right today? Where did you hesitate?"></textarea>
+          </div>
+          <div class="field-group">
+            <span class="field-sub">LETTER TO YOUR FUTURE SELF (DAY 365 BRUCE WAYNE)</span>
+            <textarea id="inp-future-letter" placeholder="Write directly to the version of you standing on Day 365..."></textarea>
+          </div>
+        </div>
+
+        <!-- 8. Reading Tracker with 105 Books -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">READING VAULT (105 TRANSFORMATIONAL BOOKS)</span>
+            <span class="card-status" id="books-finished-count">0 FINISHED</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="field-group">
+              <span class="field-sub">CURRENT BOOK</span>
+              <input type="text" id="inp-book-title" placeholder="The 48 Laws of Power" oninput="saveBookMeta()" />
+            </div>
+            <div class="field-group">
+              <span class="field-sub">AUTHOR</span>
+              <input type="text" id="inp-book-author" placeholder="Robert Greene" oninput="saveBookMeta()" />
+            </div>
+          </div>
+          <button class="btn" onclick="finishCurrentBook()" style="margin-bottom:12px;">FINISHED THIS BOOK</button>
+          <div style="text-align:center;margin-bottom:10px;">
+            <span class="card-label" style="cursor:pointer;text-decoration:underline;" onclick="toggleRecs()" id="recs-toggle-label">SHOW 105 ARSENAL RECOMMENDATIONS</span>
+          </div>
+          <div id="book-recs-wrapper" style="display:none;">
+            <div class="grid-2" style="margin-bottom:10px;">
+              <input type="text" id="book-search-input" placeholder="Search title or author..." oninput="renderBookList()" />
+              <select id="book-cat-filter" onchange="renderBookList()">
+                <option value="ALL">All Categories (105)</option>
+                <option value="Power & Strategy">Power & Strategy</option>
+                <option value="Stoicism & Grit">Stoicism & Mental Grit</option>
+                <option value="Focus & Habits">Focus, Habits & Discipline</option>
+                <option value="Wealth & Leverage">Wealth, Business & Leverage</option>
+                <option value="Tech & Mastery">Engineering, Logic & Mastery</option>
+                <option value="Psychology">Psychology & Human Nature</option>
+              </select>
+            </div>
+            <div id="book-recs-list" class="books-scroll-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">END OF DAY PROTOCOL</span>
+          <span class="card-status" id="lock-badge">UNLOCKED</span>
+        </div>
+        <div id="lock-summary-area">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;" id="lock-desc">
+            Finalizing logs today's score and seals the record. Check every entry first.
+          </p>
+          <button class="btn btn-primary" id="btn-finalize" onclick="toggleLockDay()">FINALIZE & LOCK DAY</button>
+        </div>
+      </div>
+
+      <div class="quote-block">
+        <div class="quote-diamond">✦</div>
+        <div class="quote-text" id="daily-quote-text">"It’s not who I am underneath, but what I do that defines me."</div>
+        <div class="quote-meta" id="daily-quote-meta">DAY 1 · BRUCE WAYNE 365 ARC</div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: WEEK ==================== -->
+    <div id="view-week" class="view">
+      <div style="margin-bottom:18px;">
+        <h2 style="font-size:24px;font-weight:300;margin-bottom:4px;" id="week-view-title">Week 1. Q1: Foundation & Cut.</h2>
+        <div class="card-label">PASS MARK: 10 OF 12 · WEEKLY COMMAND AUDIT</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">THIS WEEK'S ONE PRIMARY MISSION</span>
+        </div>
+        <input type="text" id="week-focus-input" placeholder="Eliminate all distractions and hit 90+ hours of deep execution..." oninput="saveWeekMeta()" />
+      </div>
+
+      <div class="card" style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>DAY</th>
+              <th>WT</th>
+              <th>WAKE</th>
+              <th>WORK HRS</th>
+              <th>APPS</th>
+              <th>SCORE</th>
+            </tr>
+          </thead>
+          <tbody id="week-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card" style="margin:0;">
+          <div class="card-label" style="margin-bottom:6px;">WEIGHT AVERAGE</div>
+          <div style="font-size:22px;font-weight:300;font-family:var(--font-mono);" id="week-avg-wt">— kg</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="card-label" style="margin-bottom:6px;">SCORE AVERAGE</div>
+          <div style="font-size:22px;font-weight:300;font-family:var(--font-mono);" id="week-avg-score">0.0 of 12</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field-group" style="margin-bottom:12px;">
+          <span class="field-sub">WAIST (CM) — WEEKLY CHECK</span>
+          <input type="number" step="0.1" id="week-waist" placeholder="78.0" oninput="saveWeekMeta()" />
+        </div>
+        <div class="field-group" style="margin-bottom:12px;">
+          <span class="field-sub">WHAT BROKE THIS WEEK (BE SPECIFIC)</span>
+          <input type="text" id="week-broke" placeholder="Lost 2 hours on phone after dinner on Wednesday..." oninput="saveWeekMeta()" />
+        </div>
+        <div class="field-group" style="margin-bottom:14px;">
+          <span class="field-sub">THE FIX FOR NEXT WEEK (A SYSTEM YOU CONTROL)</span>
+          <input type="text" id="week-fix" placeholder="Phone stays locked in another room from 8 PM to 6 AM..." oninput="saveWeekMeta()" />
+        </div>
+        <button class="btn" onclick="copyWeeklyReport()">COPY SUNDAY ACCOUNTABILITY REPORT</button>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: PROGRESS ==================== -->
+    <div id="view-progress" class="view">
+      <div style="margin-bottom:18px;">
+        <h2 style="font-size:24px;font-weight:300;margin-bottom:4px;">365-Day Arc Telemetry</h2>
+        <div class="card-label">3 DEC 2026 TO 2 DEC 2027 · 4 QUARTERS</div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="card" style="margin:0;padding:14px;">
+          <div class="field-sub">TOTAL WORK HRS</div>
+          <div style="font-size:20px;font-family:var(--font-mono);margin-top:6px;" id="stat-total-hrs">0</div>
+        </div>
+        <div class="card" style="margin:0;padding:14px;">
+          <div class="field-sub">JOB APPS SENT</div>
+          <div style="font-size:20px;font-family:var(--font-mono);margin-top:6px;" id="stat-total-apps">0</div>
+        </div>
+        <div class="card" style="margin:0;padding:14px;">
+          <div class="field-sub">REFERRALS</div>
+          <div style="font-size:20px;font-family:var(--font-mono);margin-top:6px;" id="stat-total-refs">0</div>
+        </div>
+        <div class="card" style="margin:0;padding:14px;">
+          <div class="field-sub">PROJECTS BUILT</div>
+          <div style="font-size:20px;font-family:var(--font-mono);margin-top:6px;" id="stat-total-projs">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">THE 4 QUARTERLY PHASES</span>
+        </div>
+        <div id="phases-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">KEY LIFTS PROGRESSION</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>LIFT</th>
+              <th>FIRST LOGGED</th>
+              <th>LATEST / BEST</th>
+            </tr>
+          </thead>
+          <tbody id="lifts-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">LIBRARY COMPLETED</span>
+          <span class="card-status" id="prog-books-count">0 BOOKS</span>
+        </div>
+        <div id="completed-books-list" style="font-size:13px;color:var(--muted);">
+          Finish a book on the Today tab to archive it here.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 4: DATA & MEDIA ==================== -->
+    <div id="view-data" class="view">
+      <div style="margin-bottom:18px;">
+        <h2 style="font-size:24px;font-weight:300;margin-bottom:4px;">Your Cave & Vault.</h2>
+        <div class="card-label">PERMANENT LOCAL DEVICE STORAGE · ₹0 HOSTING</div>
+      </div>
+
+      <!-- Rain Intensity & B&W Wallpaper -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">LIVE RAIN & B&W BACKGROUND WALLPAPER</span>
+          <span class="card-status">LIVE ATMOSPHERE</span>
+        </div>
+        <div class="field-group" style="margin-bottom:12px;">
+          <span class="field-sub">RAIN STORM INTENSITY</span>
+          <select id="rain-intensity-select" onchange="setRainIntensity(this.value)">
+            <option value="heavy">Heavy Gotham Downpour (Default)</option>
+            <option value="medium">Steady Night Rain</option>
+            <option value="light">Light Drizzle</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          Upload any Batman / Bruce Wayne photo below—it converts to high-contrast black & white behind the live rain and stays saved across laptop restarts:
+        </p>
+        <input type="file" accept="image/*" onchange="loadCustomBgImage(event)" style="margin-bottom:10px;" />
+        <button class="btn" onclick="resetBgImage()">RESET TO DEFAULT GOTHAM B&W BACKDROP</button>
+      </div>
+
+      <!-- Permanent IndexedDB MP3 + Synth Selector -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">DARK KNIGHT SCORE & MP3 VAULT</span>
+          <span class="card-status" id="audio-mode-status">AUTO / SYNTH READY</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+          Select your <em>The Dark Knight Main Theme - Hans Zimmer</em> MP3 once below (or place <code>theme.mp3</code> in your Netlify folder). It saves permanently inside your browser's IndexedDB vault so it never disappears after shutting down your laptop:
+        </p>
+        <input type="file" id="audio-file-picker" accept="audio/*" onchange="loadAndStoreAudio(event)" style="margin-bottom:10px;" />
+        <div class="grid-2">
+          <button class="btn" onclick="toggleAudio()">PLAY / PAUSE AUDIO</button>
+          <button class="btn" onclick="clearSavedAudio()">SWITCH TO BUILT-IN SYNTH</button>
+        </div>
+      </div>
+
+      <!-- Backup & Restore -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">ENCRYPTED JSON BACKUP</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button class="btn" onclick="copyBackup()">COPY BACKUP TO CLIPBOARD</button>
+          <button class="btn" onclick="downloadBackup()">DOWNLOAD BACKUP (.JSON)</button>
+          <textarea id="restore-box" placeholder="Paste JSON backup string here to restore..."></textarea>
+          <button class="btn" onclick="restoreBackup()">RESTORE FROM BACKUP</button>
+        </div>
+      </div>
+
+      <!-- Security & Reset -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">SECURITY LOCK</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button class="btn" onclick="lockScreenNow()">LOCK TRACKER NOW</button>
+          <button class="btn btn-danger" onclick="hardReset()">ERASE ALL DATA & RESET ARC</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <div class="nav-item active" onclick="switchTab('today', this)">TODAY</div>
+      <div class="nav-item" onclick="switchTab('week', this)">WEEK</div>
+      <div class="nav-item" onclick="switchTab('progress', this)">PROGRESS</div>
+      <div class="nav-item" onclick="switchTab('data', this)">DATA</div>
+    </div>
+  </nav>
+
+  <div id="toast">SAVED</div>
+
+  <script>
+    // ==================== LIVE DARK RAIN CANVAS ENGINE ====================
+    const rainCanvas = document.getElementById("rain-canvas");
+    const rCtx = rainCanvas.getContext("2d");
+    let drops = [];
+    let splashes = [];
+    let rainMode = "heavy";
+
+    function resizeRainCanvas() {
+      rainCanvas.width = window.innerWidth;
+      rainCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeRainCanvas);
+    resizeRainCanvas();
+
+    function initRainDrops() {
+      drops = [];
+      splashes = [];
+      const counts = { heavy: 240, medium: 130, light: 55, off: 0 };
+      const total = counts[rainMode] ?? 240;
+      for (let i = 0; i < total; i++) {
+        const depth = Math.random();
+        drops.push({
+          x: Math.random() * rainCanvas.width * 1.2,
+          y: Math.random() * rainCanvas.height,
+          len: 14 + depth * 28,
+          speed: 11 + depth * 15,
+          wind: -2.2 - depth * 1.8,
+          alpha: 0.08 + depth * 0.24,
+          width: 0.6 + depth * 0.9
+        });
+      }
+    }
+
+    function animateRain() {
+      rCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+      if (rainMode !== "off") {
+        rCtx.lineCap = "round";
+        for (let i = 0; i < drops.length; i++) {
+          const d = drops[i];
+          rCtx.strokeStyle = `rgba(220, 225, 235, ${d.alpha})`;
+          rCtx.lineWidth = d.width;
+          rCtx.beginPath();
+          rCtx.moveTo(d.x, d.y);
+          rCtx.lineTo(d.x + d.wind * 1.4, d.y + d.len);
+          rCtx.stroke();
+
+          d.x += d.wind;
+          d.y += d.speed;
+
+          if (d.y > rainCanvas.height) {
+            if (Math.random() < 0.25 && splashes.length < 60) {
+              splashes.push({ x: d.x, y: rainCanvas.height - 2, r: 1, alpha: d.alpha * 1.2 });
+            }
+            d.y = -d.len;
+            d.x = Math.random() * (rainCanvas.width + 200);
+          }
+          if (d.x < -50) d.x = rainCanvas.width + 50;
+        }
+
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const s = splashes[i];
+          rCtx.strokeStyle = `rgba(220, 225, 235, ${s.alpha})`;
+          rCtx.lineWidth = 0.8;
+          rCtx.beginPath();
+          rCtx.ellipse(s.x, s.y, s.r * 2.4, s.r * 0.6, 0, 0, Math.PI * 2);
+          rCtx.stroke();
+          s.r += 0.6;
+          s.alpha -= 0.015;
+          if (s.alpha <= 0) splashes.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(animateRain);
+    }
+
+    function setRainIntensity(val) {
+      rainMode = val;
+      state.rainMode = val;
+      persist();
+      initRainDrops();
+    }
+
+    // ==================== CONFIGURATION ====================
+    const ARC_START = new Date(2026, 11, 3); // Dec 3, 2026
+    const TOTAL_DAYS = 365;
+
+    const PHASES = [
+      { id: 1, name: "Q1: Foundation & Cut", start: 1, end: 91, desc: "Strip away weakness, lock in 12–15h workdays, build iron discipline." },
+      { id: 2, name: "Q2: Build & Volume", start: 92, end: 182, desc: "Heavy compound progression, deep DSA & Django mastery, ship core projects." },
+      { id: 3, name: "Q3: Acceleration", start: 183, end: 273, desc: "Relentless placement prep, daily applications, referrals, and public proof of work." },
+      { id: 4, name: "Q4: Peak & Mastery", start: 274, end: 365, desc: "Final transformation. Act like the finished version every single day." }
+    ];
+
+    const PILLARS = [
+      { key: "gym", label: "Gym / Workout Executed", type: "tri" },
+      { key: "cardio", label: "Cardio (Running / Treadmill)", type: "tri" },
+      { key: "diet", label: "Diet Strictly On Plan", type: "tri" },
+      { key: "meditation", label: "Meditation Completed", type: "bin" },
+      { key: "reading", label: "Daily Reading", type: "bin" },
+      { key: "journaling", label: "Journaling & Future Self Letter", type: "bin" },
+      { key: "dsa", label: "Daily DSA & Logic Building", type: "tri" },
+      { key: "dev", label: "Web Dev / Python / Django", type: "tri" },
+      { key: "prep", label: "Pre-Placement Prep", type: "bin" },
+      { key: "apps", label: "Daily Job Applications & Referrals", type: "bin" },
+      { key: "linkedin", label: "Daily LinkedIn Build-in-Public Post", type: "bin" },
+      { key: "work12", label: "12–15 Hour Workday Standard", type: "tri" }
+    ];
+
+    // 105 Transformational Books Library
+    const BOOK_RECS = [
+      // Power & Strategy (18)
+      { title: "The 48 Laws of Power", author: "Robert Greene", cat: "Power & Strategy" },
+      { title: "The 33 Strategies of War", author: "Robert Greene", cat: "Power & Strategy" },
+      { title: "The Art of War", author: "Sun Tzu", cat: "Power & Strategy" },
+      { title: "The Prince", author: "Niccolò Machiavelli", cat: "Power & Strategy" },
+      { title: "The Book of Five Rings", author: "Miyamoto Musashi", cat: "Power & Strategy" },
+      { title: "On War", author: "Carl von Clausewitz", cat: "Power & Strategy" },
+      { title: "Good Strategy Bad Strategy", author: "Richard Rumelt", cat: "Power & Strategy" },
+      { title: "The Art of Seduction", author: "Robert Greene", cat: "Power & Strategy" },
+      { title: "The Daily Laws", author: "Robert Greene", cat: "Power & Strategy" },
+      { title: "Competitive Strategy", author: "Michael E. Porter", cat: "Power & Strategy" },
+      { title: "7 Powers", author: "Hamilton Helmer", cat: "Power & Strategy" },
+      { title: "Playing to Win", author: "A.G. Lafley & Roger Martin", cat: "Power & Strategy" },
+      { title: "Team of Rivals", author: "Doris Kearns Goodwin", cat: "Power & Strategy" },
+      { title: "The Hard Thing About Hard Things", author: "Ben Horowitz", cat: "Power & Strategy" },
+      { title: "Only the Paranoid Survive", author: "Andrew S. Grove", cat: "Power & Strategy" },
+      { title: "High Output Management", author: "Andrew S. Grove", cat: "Power & Strategy" },
+      { title: "Principles", author: "Ray Dalio", cat: "Power & Strategy" },
+      { title: "The Sovereign Individual", author: "James Dale Davidson", cat: "Power & Strategy" },
+
+      // Stoicism & Mental Grit (18)
+      { title: "Meditations", author: "Marcus Aurelius", cat: "Stoicism & Grit" },
+      { title: "Letters from a Stoic", author: "Seneca", cat: "Stoicism & Grit" },
+      { title: "Discourses and Selected Writings", author: "Epictetus", cat: "Stoicism & Grit" },
+      { title: "Enchiridion", author: "Epictetus", cat: "Stoicism & Grit" },
+      { title: "On the Shortness of Life", author: "Seneca", cat: "Stoicism & Grit" },
+      { title: "Can't Hurt Me", author: "David Goggins", cat: "Stoicism & Grit" },
+      { title: "Never Finished", author: "David Goggins", cat: "Stoicism & Grit" },
+      { title: "Extreme Ownership", author: "Jocko Willink & Leif Babin", cat: "Stoicism & Grit" },
+      { title: "Discipline Equals Freedom", author: "Jocko Willink", cat: "Stoicism & Grit" },
+      { title: "The Obstacle Is the Way", author: "Ryan Holiday", cat: "Stoicism & Grit" },
+      { title: "Ego Is the Enemy", author: "Ryan Holiday", cat: "Stoicism & Grit" },
+      { title: "Stillness Is the Key", author: "Ryan Holiday", cat: "Stoicism & Grit" },
+      { title: "Courage Is Calling", author: "Ryan Holiday", cat: "Stoicism & Grit" },
+      { title: "Man's Search for Meaning", author: "Viktor E. Frankl", cat: "Stoicism & Grit" },
+      { title: "Endurance", author: "Alfred Lansing", cat: "Stoicism & Grit" },
+      { title: "Relentless", author: "Tim S. Grover", cat: "Stoicism & Grit" },
+      { title: "Winning", author: "Tim S. Grover", cat: "Stoicism & Grit" },
+      { title: "The War of Art", author: "Steven Pressfield", cat: "Stoicism & Grit" },
+
+      // Focus, Habits & Discipline (18)
+      { title: "Deep Work", author: "Cal Newport", cat: "Focus & Habits" },
+      { title: "So Good They Can't Ignore You", author: "Cal Newport", cat: "Focus & Habits" },
+      { title: "Digital Minimalism", author: "Cal Newport", cat: "Focus & Habits" },
+      { title: "Slow Productivity", author: "Cal Newport", cat: "Focus & Habits" },
+      { title: "Atomic Habits", author: "James Clear", cat: "Focus & Habits" },
+      { title: "The Power of Habit", author: "Charles Duhigg", cat: "Focus & Habits" },
+      { title: "Tiny Habits", author: "BJ Fogg", cat: "Focus & Habits" },
+      { title: "Dopamine Detox", author: "Thibaut Meurisse", cat: "Focus & Habits" },
+      { title: "The One Thing", author: "Gary Keller", cat: "Focus & Habits" },
+      { title: "Essentialism", author: "Greg McKeown", cat: "Focus & Habits" },
+      { title: "Effortless", author: "Greg McKeown", cat: "Focus & Habits" },
+      { title: "Indistractable", author: "Nir Eyal", cat: "Focus & Habits" },
+      { title: "Make Time", author: "Jake Knapp & John Zeratsky", cat: "Focus & Habits" },
+      { title: "The 5 AM Club", author: "Robin Sharma", cat: "Focus & Habits" },
+      { title: "Eat That Frog!", author: "Brian Tracy", cat: "Focus & Habits" },
+      { title: "No Excuses!", author: "Brian Tracy", cat: "Focus & Habits" },
+      { title: "Peak", author: "Anders Ericsson", cat: "Focus & Habits" },
+      { title: "Why We Sleep", author: "Matthew Walker", cat: "Focus & Habits" },
+
+      // Wealth, Business & Leverage (18)
+      { title: "The Almanack of Naval Ravikant", author: "Eric Jorgenson", cat: "Wealth & Leverage" },
+      { title: "Zero to One", author: "Peter Thiel", cat: "Wealth & Leverage" },
+      { title: "The Lean Startup", author: "Eric Ries", cat: "Wealth & Leverage" },
+      { title: "$100M Offers", author: "Alex Hormozi", cat: "Wealth & Leverage" },
+      { title: "$100M Leads", author: "Alex Hormozi", cat: "Wealth & Leverage" },
+      { title: "The Psychology of Money", author: "Morgan Housel", cat: "Wealth & Leverage" },
+      { title: "Same as Ever", author: "Morgan Housel", cat: "Wealth & Leverage" },
+      { title: "Rich Dad Poor Dad", author: "Robert T. Kiyosaki", cat: "Wealth & Leverage" },
+      { title: "The Millionaire Fastlane", author: "MJ DeMarco", cat: "Wealth & Leverage" },
+      { title: "Unscripted", author: "MJ DeMarco", cat: "Wealth & Leverage" },
+      { title: "Rework", author: "Jason Fried & DHH", cat: "Wealth & Leverage" },
+      { title: "It Doesn't Have to Be Crazy at Work", author: "Jason Fried & DHH", cat: "Wealth & Leverage" },
+      { title: "Show Your Work!", author: "Austin Kleon", cat: "Wealth & Leverage" },
+      { title: "The E-Myth Revisited", author: "Michael E. Gerber", cat: "Wealth & Leverage" },
+      { title: "Built to Sell", author: "John Warrillow", cat: "Wealth & Leverage" },
+      { title: "Shoe Dog", author: "Phil Knight", cat: "Wealth & Leverage" },
+      { title: "Steve Jobs", author: "Walter Isaacson", cat: "Wealth & Leverage" },
+      { title: "Elon Musk", author: "Walter Isaacson", cat: "Wealth & Leverage" },
+
+      // Engineering, Logic & Mastery (17)
+      { title: "Mastery", author: "Robert Greene", cat: "Tech & Mastery" },
+      { title: "The Pragmatic Programmer", author: "Andrew Hunt & David Thomas", cat: "Tech & Mastery" },
+      { title: "Clean Code", author: "Robert C. Martin", cat: "Tech & Mastery" },
+      { title: "Clean Architecture", author: "Robert C. Martin", cat: "Tech & Mastery" },
+      { title: "Designing Data-Intensive Applications", author: "Martin Kleppmann", cat: "Tech & Mastery" },
+      { title: "Cracking the Coding Interview", author: "Gayle Laakmann McDowell", cat: "Tech & Mastery" },
+      { title: "System Design Interview", author: "Alex Xu", cat: "Tech & Mastery" },
+      { title: "Grokking Algorithms", author: "Aditya Bhargava", cat: "Tech & Mastery" },
+      { title: "Introduction to Algorithms (CLRS)", author: "Thomas H. Cormen", cat: "Tech & Mastery" },
+      { title: "Fluent Python", author: "Luciano Ramalho", cat: "Tech & Mastery" },
+      { title: "Two Scoops of Django", author: "Daniel & Audrey Roy Greenfeld", cat: "Tech & Mastery" },
+      { title: "Refactoring", author: "Martin Fowler", cat: "Tech & Mastery" },
+      { title: "The Mythical Man-Month", author: "Frederick P. Brooks Jr.", cat: "Tech & Mastery" },
+      { title: "Code Complete", author: "Steve McConnell", cat: "Tech & Mastery" },
+      { title: "Structure and Interpretation of Computer Programs", author: "Harold Abelson", cat: "Tech & Mastery" },
+      { title: "Think Like a Programmer", author: "V. Anton Spraul", cat: "Tech & Mastery" },
+      { title: "Ultralearning", author: "Scott H. Young", cat: "Tech & Mastery" },
+
+      // Psychology & Human Nature (16)
+      { title: "The Laws of Human Nature", author: "Robert Greene", cat: "Psychology" },
+      { title: "Influence: The Psychology of Persuasion", author: "Robert B. Cialdini", cat: "Psychology" },
+      { title: "Pre-Suasion", author: "Robert B. Cialdini", cat: "Psychology" },
+      { title: "Thinking, Fast and Slow", author: "Daniel Kahneman", cat: "Psychology" },
+      { title: "Never Split the Difference", author: "Chris Voss", cat: "Psychology" },
+      { title: "How to Win Friends and Influence People", author: "Dale Carnegie", cat: "Psychology" },
+      { title: "The Courage to Be Disliked", author: "Ichiro Kishimi", cat: "Psychology" },
+      { title: "Psycho-Cybernetics", author: "Maxwell Maltz", cat: "Psychology" },
+      { title: "The Power of Now", author: "Eckhart Tolle", cat: "Psychology" },
+      { title: "Mindset", author: "Carol S. Dweck", cat: "Psychology" },
+      { title: "Grit", author: "Angela Duckworth", cat: "Psychology" },
+      { title: "Flow", author: "Mihaly Csikszentmihalyi", cat: "Psychology" },
+      { title: "The Mountain Is You", author: "Brianna Wiest", cat: "Psychology" },
+      { title: "As a Man Thinketh", author: "James Allen", cat: "Psychology" },
+      { title: "Think and Grow Rich", author: "Napoleon Hill", cat: "Psychology" },
+      { title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson", cat: "Psychology" }
+    ];
+
+    const QUOTES = [
+      "Act like the finished version, today.",
+      "Why do we fall? So we can learn to pick ourselves up.",
+      "Discipline is choosing between what you want now and what you want most.",
+      "The night is darkest just before the dawn. Keep building in the dark.",
+      "No one is coming to save you. Become the architect of your own rescue.",
+      "Your future self is watching every hour you waste or conquer today.",
+      "Comfort is the enemy of greatness. Embrace the 14-hour standard.",
+      "Obsession beats talent when talent takes a day off.",
+      "Endure the pain of discipline now, or suffer the pain of regret forever.",
+      "Build in silence. Let your GitHub commits and physique make the noise.",
+      "A man who conquers himself is greater than one who conquers a thousand men in battle.",
+      "You don't rise to the level of your goals; you fall to the level of your daily systems.",
+      "Every problem solved, every rep lifted, every application sent is a brick in the fortress.",
+      "Fear is a tool. When that light hits the sky, it’s not just a call—it’s a warning.",
+      "Outwork your doubts. Outlast your excuses.",
+      "What stands in the way becomes the way.",
+      "Do not pray for an easy life; pray for the strength to endure a difficult one.",
+      "Momentum is built on the days you least feel like showing up.",
+      "Your competition is sleeping. You are compiling, lifting, and executing.",
+      "Three hundred and sixty-five days of ruthless focus will make you unrecognizable."
+    ];
+
+    // ==================== STATE ====================
+    let state = {
+      pin: null,
+      selectedDay: 1,
+      days: {},
+      weeks: {},
+      currentBook: { title: "The 48 Laws of Power", author: "Robert Greene" },
+      completedBooks: [],
+      customBg: null,
+      rainMode: "heavy"
+    };
+
+    function loadState() {
+      const raw = localStorage.getItem("wayne_365_state");
+      if (raw) {
+        try { state = { ...state, ...JSON.parse(raw) }; } catch (e) {}
+      }
+      const now = new Date();
+      const diff = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - ARC_START) / (1000 * 60 * 60 * 24)) + 1;
+      state.selectedDay = Math.min(Math.max(diff, 1), TOTAL_DAYS);
+      rainMode = state.rainMode || "heavy";
+      document.getElementById("rain-intensity-select").value = rainMode;
+      initRainDrops();
+      animateRain();
+      applySavedBackground();
+      restoreAudioFromDB();
+    }
+
+    function persist() {
+      localStorage.setItem("wayne_365_state", JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    // ==================== B&W BACKGROUND IMAGE HANDLER ====================
+    function applySavedBackground() {
+      const layer = document.getElementById("bw-bg-layer");
+      if (state.customBg) {
+        layer.style.backgroundImage = `linear-gradient(to bottom, rgba(7, 7, 8, 0.55) 0%, rgba(7, 7, 8, 0.88) 75%, #070708 100%), url("${state.customBg}")`;
+      }
+    }
+
+    function loadCustomBgImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        state.customBg = evt.target.result;
+        persist();
+        applySavedBackground();
+        showToast("B&W BACKGROUND SAVED PERMANENTLY");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetBgImage() {
+      state.customBg = null;
+      persist();
+      location.reload();
+    }
+
+    // ==================== PERMANENT INDEXEDDB MP3 VAULT + AUTO THEME.MP3 + SYNTH ====================
+    const audioEl = document.getElementById("bg-audio");
+    let hasCustomMp3 = false;
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthNodes = [];
+    let pulseTimer = null;
+
+    function openAudioDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open("WayneAudioVault", 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("tracks");
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveAudioBlobToDB(blob) {
+      const db = await openAudioDB();
+      const tx = db.transaction("tracks", "readwrite");
+      tx.objectStore("tracks").put(blob, "theme_mp3");
+    }
+
+    async function restoreAudioFromDB() {
+      try {
+        const db = await openAudioDB();
+        const tx = db.transaction("tracks", "readonly");
+        const req = tx.objectStore("tracks").get("theme_mp3");
+        req.onsuccess = () => {
+          if (req.result) {
+            hasCustomMp3 = true;
+            audioEl.src = URL.createObjectURL(req.result);
+            document.getElementById("audio-mode-status").textContent = "SAVED MP3 READY";
+          } else {
+            // Fallback to bundled theme.mp3 if user included it in Netlify folder
+            audioEl.src = "theme.mp3";
+          }
+        };
+      } catch (e) {
+        audioEl.src = "theme.mp3";
+      }
+    }
+
+    async function clearSavedAudio() {
+      stopAllAudio();
+      hasCustomMp3 = false;
+      audioEl.removeAttribute("src");
+      const db = await openAudioDB();
+      const tx = db.transaction("tracks", "readwrite");
+      tx.objectStore("tracks").delete("theme_mp3");
+      document.getElementById("audio-mode-status").textContent = "SYNTH ENGINE ACTIVE";
+      showToast("SWITCHED TO BUILT-IN SYNTH");
+    }
+
+    function startDarkSynth() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 2.5);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(190, audioCtx.currentTime);
+
+      [36.71, 55.00, 73.42].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = idx === 0 ? "sawtooth" : "triangle";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.detune.setValueAtTime(idx * 4 - 4, audioCtx.currentTime);
+        osc.connect(filter);
+        osc.start();
+        synthNodes.push(osc);
+      });
+
+      filter.connect(master);
+      master.connect(audioCtx.destination);
+      synthNodes.push(master);
+
+      pulseTimer = setInterval(() => {
+        if (!audioCtx || !isPlaying) return;
+        const pOsc = audioCtx.createOscillator();
+        const pGain = audioCtx.createGain();
+        pOsc.type = "sine";
+        pOsc.frequency.setValueAtTime(73.42, audioCtx.currentTime);
+        pGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        pGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.55);
+        pOsc.connect(pGain);
+        pGain.connect(audioCtx.destination);
+        pOsc.start();
+        pOsc.stop(audioCtx.currentTime + 0.58);
+      }, 650);
+    }
+
+    function stopDarkSynth() {
+      clearInterval(pulseTimer);
+      synthNodes.forEach(n => { try { if (n.stop) n.stop(); n.disconnect(); } catch (e) {} });
+      synthNodes = [];
+    }
+
+    function stopAllAudio() {
+      audioEl.pause();
+      stopDarkSynth();
+      isPlaying = false;
+      document.getElementById("sound-toggle").classList.remove("playing");
+      document.getElementById("sound-label").textContent = "SOUND OFF";
+    }
+
+    function toggleAudio() {
+      const btn = document.getElementById("sound-toggle");
+      const lbl = document.getElementById("sound-label");
+
+      if (!isPlaying) {
+        if (audioEl.src) {
+          audioEl.play().catch(() => startDarkSynth());
+        } else {
+          startDarkSynth();
+        }
+        isPlaying = true;
+        btn.classList.add("playing");
+        lbl.textContent = "SOUND ON";
+      } else {
+        stopAllAudio();
+      }
+    }
+
+    async function loadAndStoreAudio(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      stopAllAudio();
+      await saveAudioBlobToDB(file);
+      hasCustomMp3 = true;
+      audioEl.src = URL.createObjectURL(file);
+      audioEl.play().then(() => {
+        isPlaying = true;
+        document.getElementById("sound-toggle").classList.add("playing");
+        document.getElementById("sound-label").textContent = "SOUND ON";
+        document.getElementById("audio-mode-status").textContent = "SAVED MP3 ACTIVE";
+        showToast("MP3 SAVED PERMANENTLY");
+      });
+    }
+
+    // ==================== AUTH / SPLASH ====================
+    function unlockApp() {
+      const val = document.getElementById("pin-input").value.trim();
+      if (!val) { showToast("ENTER A PASSCODE"); return; }
+      if (!state.pin) {
+        state.pin = val;
+        persist();
+        document.getElementById("splash-screen").classList.add("hidden");
+        showToast("PASSCODE SET & UNLOCKED");
+      } else if (val === state.pin) {
+        document.getElementById("splash-screen").classList.add("hidden");
+      } else {
+        showToast("INCORRECT PASSCODE");
+      }
+    }
+
+    function lockScreenNow() {
+      document.getElementById("pin-input").value = "";
+      document.getElementById("splash-screen").classList.remove("hidden");
+    }
+
+    // ==================== HELPERS ====================
+    function getDateForDay(dayNum) {
+      const d = new Date(ARC_START);
+      d.setDate(d.getDate() + (dayNum - 1));
+      return d;
+    }
+
+    function formatShortDate(d) {
+      const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+      const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+      return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}`;
+    }
+
+    function getPhaseForDay(dayNum) {
+      return PHASES.find(p => dayNum >= p.start && dayNum <= p.end) || PHASES[0];
+    }
+
+    function getDayData(dayNum) {
+      if (!state.days[dayNum]) {
+        state.days[dayNum] = {
+          wake: "", workHours: "", weight: "", sleep: "", medMins: "", medSess: "",
+          workouts: [], cardio: [], cardioDetail: "", liftName: "", liftSet: "",
+          pillars: {},
+          dsaHrs: "", webHrs: "", pyHrs: "", djHrs: "", prepHrs: "", logicHrs: "",
+          appsCount: "", refCount: "", projCount: "", github: "Yes",
+          linkedinNote: "", journalText: "", futureLetter: "",
+          locked: false, lockedAt: ""
+        };
+      }
+      return state.days[dayNum];
+    }
+
+    function computeScore(d) {
+      let pts = 0;
+      PILLARS.forEach(p => {
+        const val = d.pillars[p.key];
+        if (val === "Yes") pts += 1;
+        else if (val === "Partial") pts += 0.5;
+      });
+      return pts;
+    }
+
+    // ==================== RENDERING ====================
+    function renderAll() {
+      const dayNum = state.selectedDay;
+      const dObj = getDateForDay(dayNum);
+      const phase = getPhaseForDay(dayNum);
+      const data = getDayData(dayNum);
+
+      document.getElementById("hero-day-num").textContent = dayNum;
+      document.getElementById("hero-date-line").textContent = `TODAY · ${formatShortDate(dObj)} · ${data.locked ? "LOGGED" : "OPEN"}`;
+      document.getElementById("hero-phase-name").textContent = `✦ ${phase.name}`;
+      document.getElementById("hero-phase-range").textContent = `${formatShortDate(getDateForDay(phase.start))} to ${formatShortDate(getDateForDay(phase.end))}`;
+
+      PHASES.forEach(p => {
+        const fill = document.getElementById(`qbar-${p.id}`);
+        if (dayNum < p.start) fill.style.width = "0%";
+        else if (dayNum > p.end) fill.style.width = "100%";
+        else fill.style.width = `${((dayNum - p.start + 1) / (p.end - p.start + 1)) * 100}%`;
+      });
+
+      const currentWeek = Math.ceil(dayNum / 7);
+      const weekStrip = document.getElementById("week-strip");
+      weekStrip.innerHTML = "";
+      for (let w = 1; w <= 53; w++) {
+        const wStartDay = (w - 1) * 7 + 1;
+        const wPhase = getPhaseForDay(wStartDay);
+        const div = document.createElement("div");
+        div.className = `pill-item ${w === currentWeek ? "active" : ""}`;
+        div.innerHTML = `<div class="pill-top">W${w}</div><div class="pill-sub">Q${wPhase.id}</div>`;
+        div.onclick = () => { state.selectedDay = wStartDay; renderAll(); };
+        weekStrip.appendChild(div);
+      }
+
+      const dayStrip = document.getElementById("day-strip");
+      dayStrip.innerHTML = "";
+      const startOfWeekDay = (currentWeek - 1) * 7 + 1;
+      const endOfWeekDay = Math.min(startOfWeekDay + 6, TOTAL_DAYS);
+      const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+      for (let i = startOfWeekDay; i <= endOfWeekDay; i++) {
+        const dt = getDateForDay(i);
+        const dd = getDayData(i);
+        const div = document.createElement("div");
+        div.className = `pill-item ${i === dayNum ? "active" : ""} ${dd.locked ? "locked-day" : ""}`;
+        div.innerHTML = `<div class="pill-top">${dt.getDate()}</div><div class="pill-sub">${months[dt.getMonth()]}</div>`;
+        div.onclick = () => { state.selectedDay = i; renderAll(); };
+        dayStrip.appendChild(div);
+      }
+
+      document.getElementById("inp-wake").value = data.wake;
+      document.getElementById("inp-workhours").value = data.workHours;
+      document.getElementById("inp-weight").value = data.weight;
+      document.getElementById("inp-sleep").value = data.sleep;
+      document.getElementById("inp-med-mins").value = data.medMins;
+      document.getElementById("inp-med-sess").value = data.medSess;
+      document.getElementById("inp-cardio-detail").value = data.cardioDetail;
+      document.getElementById("inp-lift-name").value = data.liftName;
+      document.getElementById("inp-lift-set").value = data.liftSet;
+      document.getElementById("inp-dsa-hrs").value = data.dsaHrs;
+      document.getElementById("inp-web-hrs").value = data.webHrs;
+      document.getElementById("inp-py-hrs").value = data.pyHrs;
+      document.getElementById("inp-dj-hrs").value = data.djHrs;
+      document.getElementById("inp-prep-hrs").value = data.prepHrs;
+      document.getElementById("inp-logic-hrs").value = data.logicHrs;
+      document.getElementById("inp-apps-count").value = data.appsCount;
+      document.getElementById("inp-ref-count").value = data.refCount;
+      document.getElementById("inp-proj-count").value = data.projCount;
+      document.getElementById("inp-github").value = data.github || "Yes";
+      document.getElementById("inp-linkedin-note").value = data.linkedinNote;
+      document.getElementById("inp-journal-text").value = data.journalText;
+      document.getElementById("inp-future-letter").value = data.futureLetter;
+
+      document.querySelectorAll("#workout-chips .chip").forEach(c => c.classList.toggle("selected", data.workouts.includes(c.dataset.val)));
+      document.querySelectorAll("#cardio-chips .chip").forEach(c => c.classList.toggle("selected", data.cardio.includes(c.dataset.val)));
+
+      const pContainer = document.getElementById("score-pillars-container");
+      pContainer.innerHTML = "";
+      PILLARS.forEach(p => {
+        const cur = data.pillars[p.key] || "";
+        const row = document.createElement("div");
+        row.className = "seg-row";
+        const options = p.type === "tri" ? ["Yes", "Partial", "No"] : ["Yes", "No"];
+        row.innerHTML = `
+          <div class="seg-top">
+            <span class="seg-title">${p.label}</span>
+            <span class="seg-val">${cur || "—"}</span>
+          </div>
+          <div class="seg-btns ${p.type === "bin" ? "two" : ""}">
+            ${options.map(opt => `<div class="seg-btn ${cur === opt ? "active" : ""}" onclick="setPillar('${p.key}', '${opt}')">${opt}</div>`).join("")}
+          </div>
+        `;
+        pContainer.appendChild(row);
+      });
+
+      const score = computeScore(data);
+      document.getElementById("score-num").textContent = score % 1 === 0 ? score : score.toFixed(1);
+      document.getElementById("score-verdict").textContent = score >= 10
+        ? "AT OR ABOVE THE MARK OF 10 — WAYNE STANDARD MET"
+        : "TARGET: AT OR ABOVE 10 / 12 TO PASS THE DAY";
+
+      document.getElementById("inp-book-title").value = state.currentBook.title;
+      document.getElementById("inp-book-author").value = state.currentBook.author;
+      document.getElementById("books-finished-count").textContent = `${state.completedBooks.length} FINISHED`;
+
+      renderBookList();
+
+      const formArea = document.getElementById("day-form-area");
+      const lockBadge = document.getElementById("lock-badge");
+      const lockDesc = document.getElementById("lock-desc");
+      const btnFin = document.getElementById("btn-finalize");
+
+      if (data.locked) {
+        formArea.classList.add("locked-overlay");
+        lockBadge.textContent = "LOGGED";
+        lockBadge.classList.add("done");
+        lockDesc.innerHTML = `<strong style="font-size:22px;color:var(--text);font-family:var(--font-mono);">${score} / 12</strong> &nbsp; Logged ${data.lockedAt}<br><br>This day is logged and locked.`;
+        btnFin.textContent = "UNLOCK TO EDIT";
+        btnFin.classList.remove("btn-primary");
+      } else {
+        formArea.classList.remove("locked-overlay");
+        lockBadge.textContent = "OPEN";
+        lockBadge.classList.remove("done");
+        lockDesc.textContent = `Finalizing logs ${formatShortDate(dObj)} at ${score} / 12 and locks it. Check every entry first.`;
+        btnFin.textContent = "FINALIZE & LOCK DAY";
+        btnFin.classList.add("btn-primary");
+      }
+
+      const qIdx = (dayNum - 1) % QUOTES.length;
+      document.getElementById("daily-quote-text").textContent = `"${QUOTES[qIdx]}"`;
+      document.getElementById("daily-quote-meta").textContent = `DAY ${dayNum} · ${phase.name.toUpperCase()}`;
+    }
+
+    function renderBookList() {
+      const q = (document.getElementById("book-search-input")?.value || "").toLowerCase();
+      const cat = document.getElementById("book-cat-filter")?.value || "ALL";
+      const filtered = BOOK_RECS.filter(b => {
+        const matchCat = cat === "ALL" || b.cat === cat;
+        const matchText = b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      document.getElementById("book-recs-list").innerHTML = filtered.map((b, i) => `
+        <div class="book-row">
+          <div>
+            <div class="book-title">${i + 1}. ${b.title}</div>
+            <div class="book-author">${b.author} · <span class="book-tag">${b.cat}</span></div>
+          </div>
+          <div class="book-start" onclick="selectRecBook('${b.title.replace(/'/g, "\\'")}', '${b.author.replace(/'/g, "\\'")}')">START</div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== MUTATIONS ====================
+    function saveCurrentDay() {
+      const d = getDayData(state.selectedDay);
+      if (d.locked) return;
+      d.wake = document.getElementById("inp-wake").value;
+      d.workHours = document.getElementById("inp-workhours").value;
+      d.weight = document.getElementById("inp-weight").value;
+      d.sleep = document.getElementById("inp-sleep").value;
+      d.medMins = document.getElementById("inp-med-mins").value;
+      d.medSess = document.getElementById("inp-med-sess").value;
+      d.cardioDetail = document.getElementById("inp-cardio-detail").value;
+      d.liftName = document.getElementById("inp-lift-name").value;
+      d.liftSet = document.getElementById("inp-lift-set").value;
+      d.dsaHrs = document.getElementById("inp-dsa-hrs").value;
+      d.webHrs = document.getElementById("inp-web-hrs").value;
+      d.pyHrs = document.getElementById("inp-py-hrs").value;
+      d.djHrs = document.getElementById("inp-dj-hrs").value;
+      d.prepHrs = document.getElementById("inp-prep-hrs").value;
+      d.logicHrs = document.getElementById("inp-logic-hrs").value;
+      d.appsCount = document.getElementById("inp-apps-count").value;
+      d.refCount = document.getElementById("inp-ref-count").value;
+      d.projCount = document.getElementById("inp-proj-count").value;
+      d.github = document.getElementById("inp-github").value;
+      d.linkedinNote = document.getElementById("inp-linkedin-note").value;
+      d.journalText = document.getElementById("inp-journal-text").value;
+      d.futureLetter = document.getElementById("inp-future-letter").value;
+      persist();
+    }
+
+    ["inp-linkedin-note", "inp-journal-text", "inp-future-letter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", saveCurrentDay);
+    });
+
+    function toggleChip(type, el) {
+      const d = getDayData(state.selectedDay);
+      if (d.locked) return;
+      const val = el.dataset.val;
+      const arr = type === "workout" ? d.workouts : d.cardio;
+      const idx = arr.indexOf(val);
+      if (idx > -1) arr.splice(idx, 1);
+      else arr.push(val);
+      persist();
+      renderAll();
+    }
+
+    function setPillar(key, val) {
+      const d = getDayData(state.selectedDay);
+      if (d.locked) return;
+      d.pillars[key] = val;
+      persist();
+      renderAll();
+    }
+
+    function toggleLockDay() {
+      const d = getDayData(state.selectedDay);
+      if (!d.locked) {
+        saveCurrentDay();
+        const now = new Date();
+        d.locked = true;
+        d.lockedAt = `${formatShortDate(now)} at ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        showToast("DAY LOCKED IN");
+      } else {
+        d.locked = false;
+        showToast("DAY UNLOCKED FOR EDITING");
+      }
+      persist();
+      renderAll();
+    }
+
+    function saveBookMeta() {
+      state.currentBook.title = document.getElementById("inp-book-title").value;
+      state.currentBook.author = document.getElementById("inp-book-author").value;
+      persist();
+    }
+
+    function finishCurrentBook() {
+      if (!state.currentBook.title.trim()) return;
+      state.completedBooks.push({ title: state.currentBook.title, author: state.currentBook.author, day: state.selectedDay });
+      state.currentBook = { title: "", author: "" };
+      persist();
+      renderAll();
+      showToast("BOOK ARCHIVED TO LIBRARY");
+    }
+
+    function toggleRecs() {
+      const el = document.getElementById("book-recs-wrapper");
+      const lbl = document.getElementById("recs-toggle-label");
+      const open = el.style.display === "block";
+      el.style.display = open ? "none" : "block";
+      lbl.textContent = open ? "SHOW 105 ARSENAL RECOMMENDATIONS" : "HIDE RECOMMENDATIONS";
+    }
+
+    function selectRecBook(title, author) {
+      state.currentBook = { title, author };
+      persist();
+      renderAll();
+      showToast("BOOK SET AS ACTIVE");
+    }
+
+    // ==================== WEEK & PROGRESS VIEWS ====================
+    function renderWeekView() {
+      const wNum = Math.ceil(state.selectedDay / 7);
+      const startDay = (wNum - 1) * 7 + 1;
+      const endDay = Math.min(startDay + 6, TOTAL_DAYS);
+      const phase = getPhaseForDay(startDay);
+
+      document.getElementById("week-view-title").textContent = `Week ${wNum}. ${phase.name}.`;
+
+      if (!state.weeks[wNum]) state.weeks[wNum] = { focus: "", waist: "", broke: "", fix: "" };
+      const wm = state.weeks[wNum];
+      document.getElementById("week-focus-input").value = wm.focus;
+      document.getElementById("week-waist").value = wm.waist;
+      document.getElementById("week-broke").value = wm.broke;
+      document.getElementById("week-fix").value = wm.fix;
+
+      const tbody = document.getElementById("week-table-body");
+      tbody.innerHTML = "";
+      let wtSum = 0, wtCnt = 0, scSum = 0, scCnt = 0;
+
+      for (let i = startDay; i <= endDay; i++) {
+        const dt = getDateForDay(i);
+        const dd = getDayData(i);
+        const sc = computeScore(dd);
+        if (dd.weight) { wtSum += parseFloat(dd.weight); wtCnt++; }
+        if (sc > 0 || dd.locked) { scSum += sc; scCnt++; }
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${dt.getDate()} ${dt.toLocaleString("en", { month: "short" })}</td>
+          <td>${dd.weight || "—"}</td>
+          <td>${dd.wake || "—"}</td>
+          <td>${dd.workHours ? dd.workHours + "h" : "—"}</td>
+          <td>${dd.appsCount || "—"}</td>
+          <td>${sc > 0 || dd.locked ? sc + "/12" : "—"}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      document.getElementById("week-avg-wt").textContent = wtCnt ? `${(wtSum / wtCnt).toFixed(1)} kg` : "— kg";
+      document.getElementById("week-avg-score").textContent = `${scCnt ? (scSum / scCnt).toFixed(1) : "0.0"} of 12`;
+    }
+
+    function saveWeekMeta() {
+      const wNum = Math.ceil(state.selectedDay / 7);
+      state.weeks[wNum] = {
+        focus: document.getElementById("week-focus-input").value,
+        waist: document.getElementById("week-waist").value,
+        broke: document.getElementById("week-broke").value,
+        fix: document.getElementById("week-fix").value
+      };
+      persist();
+    }
+
+    function copyWeeklyReport() {
+      const wNum = Math.ceil(state.selectedDay / 7);
+      const wm = state.weeks[wNum] || {};
+      const msg = `BRUCE WAYNE 365 ARC — WEEK ${wNum} REPORT\nFocus: ${wm.focus || "N/A"}\nAvg Weight: ${document.getElementById("week-avg-wt").textContent}\nAvg Score: ${document.getElementById("week-avg-score").textContent}\nWhat Broke: ${wm.broke || "N/A"}\nNext Week Fix: ${wm.fix || "N/A"}`;
+      navigator.clipboard.writeText(msg);
+      showToast("WEEKLY REPORT COPIED");
+    }
+
+    function renderProgressView() {
+      let totHrs = 0, totApps = 0, totRefs = 0, totProjs = 0;
+      const liftsMap = {};
+
+      Object.keys(state.days).forEach(k => {
+        const d = state.days[k];
+        if (d.workHours) totHrs += parseFloat(d.workHours) || 0;
+        if (d.appsCount) totApps += parseInt(d.appsCount) || 0;
+        if (d.refCount) totRefs += parseInt(d.refCount) || 0;
+        if (d.projCount) totProjs += parseInt(d.projCount) || 0;
+        if (d.liftName && d.liftSet) {
+          const name = d.liftName.trim();
+          if (!liftsMap[name]) liftsMap[name] = { first: d.liftSet, best: d.liftSet };
+          else liftsMap[name].best = d.liftSet;
+        }
+      });
+
+      document.getElementById("stat-total-hrs").textContent = totHrs.toFixed(1);
+      document.getElementById("stat-total-apps").textContent = totApps;
+      document.getElementById("stat-total-refs").textContent = totRefs;
+      document.getElementById("stat-total-projs").textContent = totProjs;
+
+      document.getElementById("phases-list").innerHTML = PHASES.map(p => `
+        <div style="padding:12px 0;border-bottom:1px solid #16161a;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <strong style="font-size:13px;">${p.name}</strong>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">DAYS ${p.start}–${p.end}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);">${p.desc}</div>
+        </div>
+      `).join("");
+
+      const liftsBody = document.getElementById("lifts-table-body");
+      const liftKeys = Object.keys(liftsMap);
+      liftsBody.innerHTML = liftKeys.length
+        ? liftKeys.map(k => `<tr><td>${k}</td><td>${liftsMap[k].first}</td><td>${liftsMap[k].best}</td></tr>`).join("")
+        : `<tr><td colspan="3" style="color:var(--muted);">Log a main lift on Today tab to track strength progression.</td></tr>`;
+
+      document.getElementById("prog-books-count").textContent = `${state.completedBooks.length} BOOKS`;
+      document.getElementById("completed-books-list").innerHTML = state.completedBooks.length
+        ? state.completedBooks.map(b => `<div class="book-row"><div><div class="book-title">${b.title}</div><div class="book-author">${b.author}</div></div><span class="card-label">DAY ${b.day}</span></div>`).join("")
+        : "Finish a book on the Today tab to archive it here.";
+    }
+
+    // ==================== DATA & BACKUP ====================
+    function copyBackup() {
+      navigator.clipboard.writeText(JSON.stringify(state));
+      showToast("BACKUP COPIED TO CLIPBOARD");
+    }
+
+    function downloadBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `wayne-365-backup-day-${state.selectedDay}.json`;
+      a.click();
+      showToast("JSON FILE DOWNLOADED");
+    }
+
+    function restoreBackup() {
+      try {
+        const parsed = JSON.parse(document.getElementById("restore-box").value);
+        state = { ...state, ...parsed };
+        persist();
+        renderAll();
+        showToast("BACKUP RESTORED");
+      } catch (e) {
+        showToast("INVALID JSON BACKUP");
+      }
+    }
+
+    async function hardReset() {
+      if (confirm("Erase ALL 365-day logs, passcode, audio, and progress permanently?")) {
+        localStorage.removeItem("wayne_365_state");
+        await clearSavedAudio();
+        location.reload();
+      }
+    }
+
+    function switchTab(viewName, navEl) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById(`view-${viewName}`).classList.add("active");
+      navEl.classList.add("active");
+
+      if (viewName === "week") renderWeekView();
+      if (viewName === "progress") renderProgressView();
+      if (viewName === "today") renderAll();
+    }
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
